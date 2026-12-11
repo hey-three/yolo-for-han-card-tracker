@@ -22,7 +22,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = PROJECT_ROOT / "runs" / "my_weights" / "yolov11s960"
 
 # 存放原始图片的文件夹；只处理该文件夹下的图片。
-IMAGE_DIR = PROJECT_ROOT / "model_test" / "55"
+IMAGE_DIR = PROJECT_ROOT / "model_test" / "images_predict"
 
 # 每次运行会在此目录下新建一个文件夹，不覆盖以前的结果。
 OUTPUT_DIR = PROJECT_ROOT / "model_test" / "predictions" / "folder"
