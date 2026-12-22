@@ -16,7 +16,7 @@ def project_path(value: str) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description="批量生成预标注")
     parser.add_argument("--model", default="runs/detect/train/weights/best.pt", help="模型权重路径")
-    parser.add_argument("--source", default="data/inference_images", help="图片文件或目录")
+    parser.add_argument("--source", default="raw_data/inference_images", help="图片文件或目录")
     args = parser.parse_args()
 
     model = YOLO(str(project_path(args.model)))

@@ -26,12 +26,12 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[2]
 
 # ============================ 需要按你的数据修改 ============================
-# 当前默认使用 data/huanleddz；如果要检查其他数据，只改这四项路径。
-IMAGES_DIR = ROOT / "data" / "huanleddz"/"images"
-LABELS_DIR = ROOT / "data" / "huanleddz"/"labels"
-CLASSES_FILE = ROOT / "data" /"huanleddz"/ "classes.txt"
+# 当前默认使用 raw_data/huanleddz；如果要检查其他数据，只改这四项路径。
+IMAGES_DIR = ROOT / "raw_data" / "huanleddz"/"images"
+LABELS_DIR = ROOT / "raw_data" / "huanleddz"/"labels"
+CLASSES_FILE = ROOT / "raw_data" /"huanleddz"/ "classes.txt"
 # 旧目录中 joker/JOKER 曾因 Windows 大小写不敏感而混在一起；新结果改存到这个独立目录。
-OUTPUT_DIR = ROOT / "data" / "huanleddz" / "class_crops_case_safe"
+OUTPUT_DIR = ROOT / "raw_data" / "huanleddz" / "class_crops_case_safe"
 
 # 额外保留的边缘上下文，0.03 表示在框的四周各留目标最大边长的 3%。
 # 想严格只看框内内容时设为 0。

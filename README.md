@@ -8,7 +8,7 @@
 
 ## 下载数据和权重
 
-- [训练数据集 Release](https://github.com/hey-three/yolo-for-han-card-tracker/releases/tag/training-dataset-2026-10-29)：下载 `data.rar`，解压后可查看 `data/` 下的原始图片和标签。该压缩包不是已经划分好的 `dataset/`，训练前需要自行准备训练集和验证集。
+- [训练数据集 Release](https://github.com/hey-three/yolo-for-han-card-tracker/releases/tag/training-dataset-2026-10-29)：下载 `data.rar`，解压后可查看 `raw_data/` 下的原始图片和标签。该压缩包不是已经划分好的 `dataset/`，训练前需要自行准备训练集和验证集。
 - [预训练模型权重 Release](https://github.com/hey-three/yolo-for-han-card-tracker/releases/tag/pretrained-weights-2026-10-30)：下载 `weights.rar`，其中包含作者训练的 `yolov11n768`、`yolov11n960`、`yolov11s768`、`yolov11s960` 四组权重和对应的 `model_config.yaml`。
 
 下载后解压到合适的位置，并在训练或预测脚本顶部填写实际的 `.pt` 文件路径。脚本里当前使用的 `runs/detect/...` 路径属于本机训练结果，克隆仓库后需要自行修改。
@@ -22,7 +22,7 @@ yolo-for-han-card-tracker/
 ├─ .gitignore                        忽略本地数据、训练输出和 IDE 文件
 ├─ requirements.txt                  Python 和 CUDA 依赖列表
 ├─ data.yaml                         YOLO 数据集配置
-├─ data/                             收集或下载的图片和标签，已同步到仓库
+|-- raw_data/  Raw source images and labels (local, Git-ignored)
 │  ├─ jj_and_other_data/             JJ 斗地主等图片及标签
 │  ├─ huanleddz/                     欢乐斗地主图片及标签
 │  ├─ external_data/                 外部数据
@@ -124,7 +124,7 @@ python .\model_test\predict_folder.py
 
 ### 批量预测并检查标注
 
-`model_test/` 当前使用从 `data/jj_and_other_data` 复制的 208 张图片和同名标签。将其他数据用于检查时，在 `model_test/images/` 放入图片，在 `model_test/labels/` 放入与图片同名的 YOLO 检测标签，并在 `model_test/classes.txt` 中按标签类别 ID 顺序填写类别名。没有目标的图片也应有一个空标签文件；缺失标签会停止检查，避免误判。
+`model_test/` 当前使用从 `raw_data/jj_and_other_data` 复制的 208 张图片和同名标签。将其他数据用于检查时，在 `model_test/images/` 放入图片，在 `model_test/labels/` 放入与图片同名的 YOLO 检测标签，并在 `model_test/classes.txt` 中按标签类别 ID 顺序填写类别名。没有目标的图片也应有一个空标签文件；缺失标签会停止检查，避免误判。
 
 在 `model_test/predict_images.py` 顶部修改 `MODEL_PATH` 为要测试的权重，使用 `IMAGE_WIDTH` 和 `IMAGE_HEIGHT` 设置预测画布的宽和高（默认 960×608），用 `CONFIDENCE` 和 `MATCH_IOU` 分别设置预测置信度和框匹配阈值，然后运行：
 
@@ -180,9 +180,9 @@ python .\scripts\data_tools\review_labels.py --images .\tmp\images\train --label
 
 ## 数据和验证说明
 
-当前训练目录有 342 张图片，验证目录有 137 张图片；验证目录的图片也都存在于训练目录中。`data/poker` 中的 52 张图片已从主数据集中移除。此划分下的验证分数不能作为未参与训练图片的独立评估成绩。
+当前训练目录有 342 张图片，验证目录有 137 张图片；验证目录的图片也都存在于训练目录中。`raw_data/poker` 中的 52 张图片已从主数据集中移除。此划分下的验证分数不能作为未参与训练图片的独立评估成绩。
 
-`model_test/images/` 目前包含来自 `data/jj_and_other_data` 的 208 张图片，配有对应标签。这些图片全部存在于当前训练集中，其中 83 张也存在于验证集中，因此用它们检查模型时得到的结果不是独立测试成绩。
+`model_test/images/` 目前包含来自 `raw_data/jj_and_other_data` 的 208 张图片，配有对应标签。这些图片全部存在于当前训练集中，其中 83 张也存在于验证集中，因此用它们检查模型时得到的结果不是独立测试成绩。
 
 ## 类别
 
@@ -197,5 +197,5 @@ python .\scripts\data_tools\review_labels.py --images .\tmp\images\train --label
 
 ## GitHub 文件范围
 
-仓库忽略本地的 `dataset/`、`data.rar`、`runs/`、`.idea/` 和 `model_test/predictions/`。`data/`、`model_test/images/` 和 `model_test/labels/` 已同步到仓库；数据压缩包和作者训练的权重另见上方 Release。
+The repository ignores local `dataset/`, `raw_data/`, `data.rar`, `runs/`, `.idea/`, `.vscode/`, and `model_test/predictions/`. See the Release above for the archive and pretrained weights.
 

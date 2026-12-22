@@ -12,23 +12,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # True：从 MODEL_PATH 指定的 .pt 权重开始新一轮训练。
 # False：不加载任何权重，从 MODEL_CONFIG 指定的模型结构随机初始化。
-LOAD_WEIGHTS = True
-MODEL_PATH = ROOT /"runs"/ "detect" /"train4"/ "weights" / "best.pt"
+LOAD_WEIGHTS = False
+MODEL_PATH = ROOT /"runs"/ "detect" /"train19"/ "weights" / "best.pt"
 # MODEL_PATH = ROOT /"runs"/ "my_weights" / "weights3" / "best.pt"
 MODEL_CONFIG = "yolo11s.yaml"
 
 DATA_CONFIG = ROOT / "data.yaml"
 OUTPUT_DIR = ROOT / "runs" / "detect"
 
-IMAGE_WIDTH = 960  # 实际训练画布的宽，建议设为 32 的倍数。
+IMAGE_WIDTH = 960  # 实际训练画布的宽，建议设为 32 的倍数。 1.6:1
 IMAGE_HEIGHT = 608  # 实际训练画布的高，建议设为 32 的倍数。
 
 # 牌面任务使用轻量颜色增强；0 表示关闭对应增强。
 AUGMENTATION_ARGS = {
     # 颜色变化
-    "hsv_h": 0.015,  # 色调偏移幅度 [0, 1]；实际在 [-值, +值] 内随机，0.015 约为色环 ±1.5%。
-    "hsv_s": 0.3,    # 饱和度变化幅度 [0, 1]；实际在 [-值, +值] 内随机，0.3 约为 ±30%。
-    "hsv_v": 0.2,    # 亮度变化幅度 [0, 1]；实际在 [-值, +值] 内随机，0.2 约为 ±20%。
+    "hsv_h": 0.0015,  # 色调偏移幅度 [0, 1]；实际在 [-值, +值] 内随机，0.015 约为色环 ±1.5%。
+    "hsv_s": 0.03,    # 饱和度变化幅度 [0, 1]；实际在 [-值, +值] 内随机，0.3 约为 ±30%。
+    "hsv_v": 0.02,    # 亮度变化幅度 [0, 1]；实际在 [-值, +值] 内随机，0.2 约为 ±20%。
 
     # 几何变化
     "degrees": 0.0,      # 旋转角度范围 [-180°, 180°]；实际在 [-值, +值] 内随机。
@@ -46,7 +46,7 @@ AUGMENTATION_ARGS = {
     "close_mosaic": 0,  # 训练最后关闭 Mosaic 的轮数 [0, epochs]；0 表示不提前关闭。
 
     # 颜色通道交换
-    "bgr": 0.1,  # 交换图像颜色通道的概率 [0, 1]；0 不交换，1 每次交换。
+    "bgr": 0,  # 交换图像颜色通道的概率 [0, 1]；0 不交换，1 每次交换。
 }
 
 
@@ -134,7 +134,7 @@ def main() -> None:
         # 本次运行的目录名；同名目录已存在时，通常会自动编号。
         name="train",
         # 最多训练 200 轮；触发提前停止时可能少于 200 轮。
-        epochs=200,
+        epochs=300,
         # 训练接口要求 imgsz 为单值；自定义训练器将实际 batch 固定为
         # (高, 宽) = (IMAGE_HEIGHT, IMAGE_WIDTH)。
         imgsz=IMAGE_WIDTH,
