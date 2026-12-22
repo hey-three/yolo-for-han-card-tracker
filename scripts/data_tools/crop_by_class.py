@@ -1,12 +1,12 @@
 """按 YOLO 类别裁出目标小图，供人工检查类别标注是否正确。
 
 使用步骤：
-1. 修改本文件顶部的 IMAGES_DIR、LABELS_DIR、CLASSES_FILE 和 OUTPUT_DIR。
+1. 在文件顶部的配置区修改 DATA_DIR、OUTPUT_DIR 和 CROP_PADDING_RATIO。
 2. 确认图片与标签通过相同的相对路径和文件名对应。
 3. 从项目根目录运行：python .\\scripts\\data_tools\\crop_by_class.py
 4. 在 OUTPUT_DIR 下按类别查看裁剪结果。文件名包含源图片相对路径和框序号，
    可以据此回到原图和对应标签行。
-5. 如果输出目录已有内容，脚本会停止以免混入旧裁片；再次运行时可修改 OUTPUT_DIR。
+5. 裁剪图使用 PNG 保存；来源清单文件名和压缩等级也可在顶部配置区调整。
 
 标签格式为 YOLO 检测框：class_id x_center y_center width height；坐标均为 0–1 归一化值。
 输出裁片为 PNG，不会在保存时再经历 JPEG 有损压缩。源图片、标签均只读，不会被修改。
@@ -26,21 +26,22 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[2]
 
 # ============================ 需要按你的数据修改 ============================
-# 当前默认使用 raw_data/huanleddz；如果要检查其他数据，只改这四项路径。
-IMAGES_DIR = ROOT / "raw_data" / "huanleddz"/"images"
-LABELS_DIR = ROOT / "raw_data" / "huanleddz"/"labels"
-CLASSES_FILE = ROOT / "raw_data" /"huanleddz"/ "classes.txt"
-# 旧目录中 joker/JOKER 曾因 Windows 大小写不敏感而混在一起；新结果改存到这个独立目录。
-OUTPUT_DIR = ROOT / "raw_data" / "huanleddz" / "class_crops_case_safe"
+# 切换输入数据集时修改 DATA_DIR；其他路径会由它自动生成。
+DATA_DIR = ROOT / "raw_data" / "call_01_input"  # 输入数据集根目录。
+IMAGES_DIR = DATA_DIR / "images"  # 图片目录。
+LABELS_DIR = DATA_DIR / "labels"  # YOLO 标签目录。
+CLASSES_FILE = DATA_DIR / "classes.txt"  # 类别名称文件。
+# 裁剪结果单独保存，避免覆盖输入图片或历史裁剪结果。
+OUTPUT_DIR = DATA_DIR / "class_crops_case_safe"
 
 # 额外保留的边缘上下文，0.03 表示在框的四周各留目标最大边长的 3%。
 # 想严格只看框内内容时设为 0。
 CROP_PADDING_RATIO = 0
+IMAGE_EXTENSIONS = {".bmp", ".jpeg", ".jpg", ".png", ".tif", ".tiff", ".webp"}  # 支持的图片扩展名。
+PNG_COMPRESSION_LEVEL = 6  # PNG 压缩等级，0 最快，9 文件最小。
+MANIFEST_FILENAME = "crop_manifest.csv"  # 裁剪来源与框坐标清单。
+INVALID_FILENAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')  # Windows 文件名不允许的字符。
 # ============================================================================
-
-IMAGE_EXTENSIONS = {".bmp", ".jpeg", ".jpg", ".png", ".tif", ".tiff", ".webp"}
-INVALID_FILENAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
-
 
 def read_class_names(classes_file: Path) -> list[str]:
     """每行读取一个类别名；忽略空行和注释行，支持 '0: name' 格式。"""
@@ -157,7 +158,7 @@ def main() -> None:
     for folder_name in folder_names:
         (OUTPUT_DIR / folder_name).mkdir(parents=True, exist_ok=True)
 
-    manifest_path = OUTPUT_DIR / "crop_manifest.csv"
+    manifest_path = OUTPUT_DIR / MANIFEST_FILENAME
     manifest_fields = [
         "crop_file",
         "class_id",
@@ -231,7 +232,11 @@ def main() -> None:
                 class_dir = OUTPUT_DIR / folder_names[class_id]
                 crop_filename = f"{source_token}__box{row_number:04d}.png"
                 crop_path = class_dir / crop_filename
-                image.crop(crop_box).save(crop_path, format="PNG", compress_level=6)
+                image.crop(crop_box).save(
+                    crop_path,
+                    format="PNG",
+                    compress_level=PNG_COMPRESSION_LEVEL,
+                )
                 counts[class_id] += 1
                 writer.writerow(
                     {

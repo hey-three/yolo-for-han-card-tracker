@@ -149,7 +149,8 @@ python .\scripts\predict_one.py --model runs/detect/train/weights/best.pt --imag
 ### 批量预标注
 
 ~~~powershell
-python .\scripts\prelabel.py --model runs/detect/train/weights/best.pt --source "图片文件夹路径"
+python .\scripts\prelabel.py
+运行前在脚本顶部设置 `MODEL_PATH`、`SOURCE_DIR`、`OUTPUT_DIR`、`CONFIDENCE`、`IOU`、`IMAGE_SIZE` 和 `DEVICE`。
 ~~~
 
 预标注结果写入 `runs/detect/prelabel/`。生成的标签是草稿，使用前需要人工检查。
