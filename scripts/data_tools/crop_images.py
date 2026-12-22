@@ -8,7 +8,7 @@
 3. 支持批量处理
 
 使用方法：
-    python crop_images.py --input_dir dataset/images/train --label_dir dataset/labels/train --output_dir dataset/cropped --ratio 0.4
+    python crop_images.py --input_dir data/images/train --label_dir data/labels/train --output_dir data/cropped --ratio 0.4
 """
 
 import os

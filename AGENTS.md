@@ -6,8 +6,8 @@
 
 ## 目录与数据
 
-- `data.yaml`：数据集配置，根目录为 `dataset/`。
-- `dataset/`：本地训练数据，图片、标签和类别表；GitHub 忽略该目录，不要将数据文件加入提交。
+- `data.yaml`：数据集配置，根目录为 `data/`。
+- `data/`：本地训练数据，图片、标签和类别表；GitHub 忽略该目录，不要将数据文件加入提交。
 - `model_test/`：来自 `jj_and_other_data` 的 208 张测试图片、对应标签和类别表，以及手动指定模型的批量预测脚本；预测输出位于被忽略的 `predictions/`。这些图片同时存在于当前训练集中，测试结果不是独立测试成绩。
 - `scripts/`：训练、预测、预标注和数据处理入口。
 - `weights/pretrained/`：训练入口使用的预训练权重。
@@ -16,7 +16,7 @@
 
 ## 类别与数据划分
 
-主类别按以下顺序定义：two、three、four、five、six、seven、eight、nine、ten、J、Q、K、A、joker、JOKER。修改类别时同步维护 `data.yaml`、`dataset/classes.txt` 和标签中的类别 ID。
+主类别按以下顺序定义：two、three、four、five、six、seven、eight、nine、ten、J、Q、K、A、joker、JOKER。修改类别时同步维护 `data.yaml`、`data/classes.txt` 和标签中的类别 ID。
 
 当前 train 有 342 张图片、val 有 137 张图片；val 图片及标签也存在于 train 中。训练使用 train 更新参数，val 用于每轮评估和保存 best.pt；因此 val 分数不是独立测试成绩。不要把示例图片或验证结果描述为独立测试集结果。
 

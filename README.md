@@ -8,7 +8,7 @@
 
 ## 下载数据和权重
 
-- [训练数据集 Release](https://github.com/hey-three/yolo-for-han-card-tracker/releases/tag/training-dataset-2026-10-29)：下载 `data.rar`，解压后可查看 `raw_data/` 下的原始图片和标签。该压缩包不是已经划分好的 `dataset/`，训练前需要自行准备训练集和验证集。
+- [训练数据集 Release](https://github.com/hey-three/yolo-for-han-card-tracker/releases/tag/training-dataset-2026-10-29)：下载 `data.rar`，解压后可查看 `raw_data/` 下的原始图片和标签。该压缩包不是已经划分好的 `data/`，训练前需要自行准备训练集和验证集。
 - [预训练模型权重 Release](https://github.com/hey-three/yolo-for-han-card-tracker/releases/tag/pretrained-weights-2026-10-30)：下载 `weights.rar`，其中包含作者训练的 `yolov11n768`、`yolov11n960`、`yolov11s768`、`yolov11s960` 四组权重和对应的 `model_config.yaml`。
 
 下载后解压到合适的位置，并在训练或预测脚本顶部填写实际的 `.pt` 文件路径。脚本里当前使用的 `runs/detect/...` 路径属于本机训练结果，克隆仓库后需要自行修改。
@@ -27,7 +27,7 @@ yolo-for-han-card-tracker/
 │  ├─ huanleddz/                     欢乐斗地主图片及标签
 │  ├─ external_data/                 外部数据
 │  └─ poker/                         从训练数据中排除的图片及标签
-├─ dataset/                          本地数据目录，不上传到 GitHub
+├─ data/                          本地数据目录，不上传到 GitHub
 │  ├─ images/{train,val}/            训练和验证图片
 │  ├─ labels/{train,val}/            YOLO 格式标签
 │  └─ classes.txt                    类别列表
@@ -61,10 +61,10 @@ python -m pip install -r requirements.txt
 
 如果使用 CPU 或其他 CUDA 版本，请先按本机环境调整 `requirements.txt` 中 PyTorch 的下载源和版本。Windows 下训练脚本使用 `workers=0`。
 
-`dataset/` 训练数据不随仓库上传。克隆项目后，请在根目录准备以下结构，并确认标签与图片文件名对应：
+`data/` 训练数据不随仓库上传。克隆项目后，请在根目录准备以下结构，并确认标签与图片文件名对应：
 
 ~~~text
-dataset/
+data/
 ├─ images/
 │  ├─ train/
 │  └─ val/
@@ -74,7 +74,7 @@ dataset/
 └─ classes.txt
 ~~~
 
-`data.yaml` 将数据根目录设为 `dataset`，训练与验证路径分别为 `images/train`、`images/val`。类别顺序应与 `dataset/classes.txt` 一致。
+`data.yaml` 将数据根目录设为 `dataset`，训练与验证路径分别为 `images/train`、`images/val`。类别顺序应与 `data/classes.txt` 一致。
 
 ## 训练模型
 
@@ -186,7 +186,7 @@ python .\scripts\data_tools\review_labels.py --images .\tmp\images\train --label
 
 ## 类别
 
-类别 ID 顺序由 `data.yaml` 和 `dataset/classes.txt` 定义：
+类别 ID 顺序由 `data.yaml` 和 `data/classes.txt` 定义：
 
 ~~~text
 0 two, 1 three, 2 four, 3 five, 4 six, 5 seven, 6 eight, 7 nine,
@@ -197,5 +197,5 @@ python .\scripts\data_tools\review_labels.py --images .\tmp\images\train --label
 
 ## GitHub 文件范围
 
-The repository ignores local `dataset/`, `raw_data/`, `data.rar`, `runs/`, `.idea/`, `.vscode/`, and `model_test/predictions/`. See the Release above for the archive and pretrained weights.
+The repository ignores local `data/`, `raw_data/`, `data.rar`, `runs/`, `.idea/`, `.vscode/`, and `model_test/predictions/`. See the Release above for the archive and pretrained weights.
 

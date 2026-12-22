@@ -1,5 +1,5 @@
 # Local dataset (explicitly excluded from GitHub)
-/dataset/
+/data/
 /raw_data/
 /tmp/
 /data.rar

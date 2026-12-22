@@ -51,7 +51,7 @@ def main() -> None:
     parser.add_argument("--images", required=True, help="图片目录")
     parser.add_argument("--labels", required=True, help="对应的标签目录")
     parser.add_argument("--output", required=True, help="可视化结果目录")
-    parser.add_argument("--classes", default="dataset/classes.txt", help="类别文件")
+    parser.add_argument("--classes", default="data/classes.txt", help="类别文件")
     args = parser.parse_args()
 
     image_dir = resolve_path(args.images)
