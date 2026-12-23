@@ -20,8 +20,11 @@ MODEL_CONFIG = "yolo11s.yaml"
 DATA_CONFIG = ROOT / "data.yaml"
 OUTPUT_DIR = ROOT / "runs" / "detect"
 
-IMAGE_WIDTH = 960  # 实际训练画布的宽，建议设为 32 的倍数。 1.6:1
-IMAGE_HEIGHT = 608  # 实际训练画布的高，建议设为 32 的倍数。
+IMAGE_WIDTH = 768  # 实际训练画布的宽，建议设为 32 的倍数。 1.6:1
+IMAGE_HEIGHT = 480  # 实际训练画布的高，建议设为 32 的倍数。
+
+# IMAGE_WIDTH = 960  # 实际训练画布的宽，建议设为 32 的倍数。 1.6:1
+# IMAGE_HEIGHT = 608  # 实际训练画布的高，建议设为 32 的倍数。
 
 # 牌面任务使用轻量颜色增强；0 表示关闭对应增强。
 AUGMENTATION_ARGS = {

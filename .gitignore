@@ -2,7 +2,7 @@
 /data/
 /raw_data/
 /tmp/
-/data.rar
+/raw_data.rar
 
 # Generated training and prediction runs
 /runs/
